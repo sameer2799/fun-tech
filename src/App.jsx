@@ -7,6 +7,8 @@ import Header from './components/Header';
 import QuestionNav from './components/QuestionNav';
 import QuestionPanel from './components/QuestionPanel';
 import AnswerPanel from './components/AnswerPanel';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 export default function App() {
   const { store, commit, reset } = useStore();
@@ -52,6 +54,8 @@ export default function App() {
           />
         </div>
       </div>
+      <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
