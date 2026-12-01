@@ -82,10 +82,22 @@ button { font: inherit; cursor: pointer; }
 .eyebrow { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .12em; }
 .nav-heading h2 { margin-top: 3px; font-size: 1.55rem; }
 .tier { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: 0 5px 18px rgba(37, 57, 48, .03); }
-.tier-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 14px 11px; border-bottom: 1px solid var(--line); }
-.tier-heading h3 { font-size: 1.08rem; }
-.tier-heading p { margin: 3px 0 0; color: var(--muted); font-size: .77rem; }
+.tier-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 14px 11px; cursor: pointer; list-style: none; }
+.tier-heading::-webkit-details-marker { display: none; }
+.tier-label { display: grid; min-width: 0; }
+.tier-title { font: 700 1.08rem/1.15 'Baloo 2', 'DM Sans', sans-serif; }
+.tier-description { margin-top: 3px; color: var(--muted); font-size: .77rem; }
+.tier-meta { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
+.tier-chevron { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .18s ease; }
+.tier[open] .tier-heading { border-bottom: 1px solid var(--line); }
+.tier[open] .tier-chevron { transform: translateY(2px) rotate(225deg); }
 .tier-count { padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.pyspark-teaser { padding: 14px; border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 15px; background: var(--surface); }
+.pyspark-teaser-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.pyspark-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: var(--accent-soft); font-size: 1.05rem; }
+.pyspark-status { padding: 3px 8px; border-radius: 999px; background: var(--warm); color: var(--accent-strong); font-size: .68rem; font-weight: 700; letter-spacing: .03em; }
+.pyspark-teaser h3 { font-size: 1.08rem; }
+.pyspark-teaser p { margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
 .qlist { display: grid; gap: 3px; padding: 7px; }
 .qdot { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; padding: 8px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); text-align: left; font-size: .86rem; }
 .qdot:hover { background: var(--surface-soft); }
@@ -134,6 +146,36 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-soft) 65
 .feedback p { margin: 0 0 8px; }
 .msg { font: 700 1.14rem 'Baloo 2', sans-serif; }
 .gain { color: var(--accent-strong); font-weight: 700; }
+.pet-party { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: center; gap: 20px; min-height: 84px; margin: 4px 0 12px; overflow: hidden; border-radius: 14px; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+.pet-dancer { z-index: 1; font-size: 2.25rem; transform-origin: center bottom; animation: pet-dance .48s ease-in-out infinite alternate; }
+.pet-cat { animation-delay: -.12s; }
+.pet-dog { animation-delay: -.36s; }
+.pet-hamster { animation-delay: -.24s; }
+.petal-fountain { position: absolute; inset: 0; pointer-events: none; }
+.petal { position: absolute; bottom: 8px; left: 50%; color: #e875a1; font-size: 1.05rem; line-height: 1; opacity: 0; animation: petal-fountain 1.8s ease-out forwards; }
+.petal:nth-of-type(1) { --petal-drift: -96px; animation-delay: 0s; }
+.petal:nth-of-type(2) { --petal-drift: -74px; animation-delay: .08s; }
+.petal:nth-of-type(3) { --petal-drift: -52px; animation-delay: .16s; }
+.petal:nth-of-type(4) { --petal-drift: -30px; animation-delay: .24s; }
+.petal:nth-of-type(5) { --petal-drift: -12px; animation-delay: .32s; }
+.petal:nth-of-type(6) { --petal-drift: 12px; animation-delay: .4s; }
+.petal:nth-of-type(7) { --petal-drift: 30px; animation-delay: .48s; }
+.petal:nth-of-type(8) { --petal-drift: 52px; animation-delay: .56s; }
+.petal:nth-of-type(9) { --petal-drift: 74px; animation-delay: .64s; }
+.petal:nth-of-type(10) { --petal-drift: 96px; animation-delay: .72s; }
+.petal:nth-of-type(11) { --petal-drift: -84px; animation-delay: .8s; }
+.petal:nth-of-type(12) { --petal-drift: -42px; animation-delay: .88s; }
+.petal:nth-of-type(13) { --petal-drift: 42px; animation-delay: .96s; }
+.petal:nth-of-type(14) { --petal-drift: 84px; animation-delay: 1.04s; }
+@keyframes pet-dance { from { transform: translateY(3px) rotate(-8deg); } to { transform: translateY(-5px) rotate(8deg); } }
+@keyframes petal-fountain {
+  0% { opacity: 0; transform: translate(0, 14px) scale(.5) rotate(0); }
+  28% { opacity: 1; }
+  55% { opacity: 1; transform: translate(var(--petal-drift), -42px) scale(1.1) rotate(140deg); }
+  100% { opacity: 0; transform: translate(var(--petal-drift), 56px) scale(.65) rotate(300deg); }
+}
+.answer-explanation { margin: 8px 0; padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+.answer-explanation p { margin: 4px 0 0; }
 .feedback .solution-details { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--success-line); border-radius: 10px; background: color-mix(in srgb, var(--surface) 72%, transparent); }
 .feedback summary { cursor: pointer; font-weight: 700; }
 .feedback .solution-details[open] summary { margin-bottom: 9px; }
@@ -159,6 +201,7 @@ pre { overflow-x: auto; padding: 11px 13px; border-radius: 9px; background: #243
   .layout { grid-template-columns: 1fr; }
   .qnav { position: static; max-height: none; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   .nav-heading { grid-column: 1 / -1; }
+  .pyspark-teaser { grid-column: 1 / -1; }
   .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -189,4 +232,8 @@ pre { overflow-x: auto; padding: 11px 13px; border-radius: 9px; background: #243
 @media (prefers-reduced-motion: no-preference) {
   .feedback { animation: pop .25s ease-out; }
   @keyframes pop { from { transform: scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-dancer, .petal { animation: none; }
+  .petal { opacity: .8; transform: translate(-50%, -24px); }
 }

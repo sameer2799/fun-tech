@@ -5,10 +5,12 @@ export const initialState = {
   theme: 'light',
   progress: {},  // { [questionId]: { solved, attempts, hintsUsed, points } }
   stats: { points: 0, streak: 0, best: 0 },
-  badges: [],
 };
 export function loadState() {
-  try { return { ...initialState, ...JSON.parse(localStorage.getItem(KEY)) }; }
+  try {
+    const { badges: _badges, ...savedState } = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return { ...initialState, ...savedState };
+  }
   catch { return initialState; }
 }
 export function saveState(state) {

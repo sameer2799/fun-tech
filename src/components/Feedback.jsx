@@ -37,16 +37,32 @@ function SolutionSnippet({ solution, index }) {
   );
 }
 
-export default function Feedback({ result, message, gained, newBadges, question, showSolution, onNext, hasNext }) {
+export default function Feedback({ result, message, gained, question, showSolution, onNext, hasNext }) {
   if (!result) return null;
   return (
     <div className={`feedback ${result.correct ? 'win' : 'retry'}`} role="status">
       <p className="msg">{message}</p>
+      <div
+        className={`pet-party ${result.correct ? 'pet-party-win' : 'pet-party-retry'}`}
+        role="img"
+        aria-label={`A cat, dog and hamster are ${result.correct ? 'dancing to celebrate' : 'cheering you on'}`}
+      >
+        {result.correct && (
+          <div className="petal-fountain" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, index) => <span className="petal" key={index}>✿</span>)}
+          </div>
+        )}
+        <span className="pet-dancer pet-cat" aria-hidden="true">🐱</span>
+        <span className="pet-dancer pet-dog" aria-hidden="true">🐶</span>
+        <span className="pet-dancer pet-hamster" aria-hidden="true">🐹</span>
+      </div>
       {result.correct ? (
         <>
           {gained > 0 && <p className="gain">+{gained} points</p>}
-          {newBadges.map((b) => <p key={b.id} className="gain">{b.emoji} New badge: {b.name}</p>)}
-          <p>{question.explanation}</p>
+          <div className="answer-explanation">
+            <strong>Why it works</strong>
+            <p>{question.explanation}</p>
+          </div>
           {question.solutions && (
             <details className="solution-details">
               <summary>Other ways to write it</summary>

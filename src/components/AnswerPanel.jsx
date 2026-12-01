@@ -7,14 +7,14 @@ export default function AnswerPanel({ question, profile, solved, onSubmit, onNex
   const [input, setInput] = useState('');
   const [hintsShown, setHintsShown] = useState(0);
   const [fails, setFails] = useState(0);
-  const [out, setOut] = useState(null); // { result, message, gained, newBadges }
+  const [out, setOut] = useState(null); // { result, message, gained }
   const isMcq = question.type === 'mcq';
 
   const check = () => {
     const result = evaluate(question, input);
-    const { gained, newBadges } = onSubmit(question, result.correct, hintsShown);
+    const { gained } = onSubmit(question, result.correct, hintsShown);
     if (!result.correct) setFails((n) => n + 1);
-    setOut({ result, gained, newBadges, message: pickMessage(profile, result.correct ? 'win' : 'retry') });
+    setOut({ result, gained, message: pickMessage(profile, result.correct ? 'win' : 'retry') });
   };
   const done = out?.result.correct;
 

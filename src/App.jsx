@@ -22,9 +22,9 @@ export default function App() {
   const index = questions.findIndex((q) => q.id === activeId);
   const question = questions[index];
   const handleSubmit = (q, correct, hintsUsed) => {
-    const { state, gained, newBadges } = applyResult(store, q, correct, hintsUsed, questions.length);
+    const { state, gained } = applyResult(store, q, correct, hintsUsed);
     commit(state);
-    return { gained, newBadges };
+    return { gained };
   };
 
   return (

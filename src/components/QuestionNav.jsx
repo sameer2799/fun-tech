@@ -11,14 +11,17 @@ export default function QuestionNav({ questions, progress, activeId, onSelect })
         const tierQuestions = questions.filter((q) => q.level === tier.id);
         const completed = tierQuestions.filter((q) => progress[q.id]?.solved).length;
         return (
-          <section className={`tier tier-${tier.id}`} key={tier.id}>
-            <div className="tier-heading">
-              <div>
-                <h3>{tier.title}</h3>
-                <p>{tier.description}</p>
-              </div>
-              <span className="tier-count">{completed}/{tierQuestions.length}</span>
-            </div>
+          <details className={`tier tier-${tier.id}`} key={tier.id}>
+            <summary className="tier-heading">
+              <span className="tier-label">
+                <span className="tier-title">{tier.title}</span>
+                <span className="tier-description">{tier.description}</span>
+              </span>
+              <span className="tier-meta">
+                <span className="tier-count">{completed}/{tierQuestions.length}</span>
+                <span className="tier-chevron" aria-hidden="true" />
+              </span>
+            </summary>
             <div className="qlist">
               {tierQuestions.map((q, index) => (
                 <button
@@ -32,9 +35,17 @@ export default function QuestionNav({ questions, progress, activeId, onSelect })
                 </button>
               ))}
             </div>
-          </section>
+          </details>
         );
       })}
+      <section className="pyspark-teaser" aria-labelledby="pyspark-title">
+        <div className="pyspark-teaser-top">
+          <span className="pyspark-icon" aria-hidden="true">⚡</span>
+          <span className="pyspark-status">Coming soon</span>
+        </div>
+        <h3 id="pyspark-title">Learn PySpark</h3>
+        <p>Discover how Python and Apache Spark work together to process big data.</p>
+      </section>
     </nav>
   );
 }

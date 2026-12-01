@@ -1,4 +1,4 @@
-import { rankFor, BADGES } from '../lib/rewards';
+import { rankFor } from '../lib/rewards';
 
 export default function Header({ store, total, darkMode, onToggleDarkMode, onEditProfile, onReset }) {
   const { points, streak } = store.stats;
@@ -22,14 +22,6 @@ export default function Header({ store, total, darkMode, onToggleDarkMode, onEdi
               <span><strong>{points}</strong><small>points</small></span>
               <span><strong>{streak}</strong><small>current streak</small></span>
               <span><strong>{solved}/{total}</strong><small>questions solved</small></span>
-            </div>
-            <div className="progress-badges">
-              <strong>Badges</strong>
-              {BADGES.filter((b) => store.badges.includes(b.id)).length ? (
-                <span className="badges">
-                  {BADGES.filter((b) => store.badges.includes(b.id)).map((b) => <span key={b.id} title={b.name} aria-label={b.name}>{b.emoji}</span>)}
-                </span>
-              ) : <small>Earn your first badge as you learn.</small>}
             </div>
           </div>
         </details>

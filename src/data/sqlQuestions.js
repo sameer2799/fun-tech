@@ -37,7 +37,7 @@ export const questions = [
     ],
     answer: 'b',
     hints: ['Think of a sieve: the condition decides what stays.'],
-    explanation: 'WHERE tests every row against a condition and keeps only those that pass.',
+    explanation: 'WHERE checks each row against a condition and returns only the rows where that condition is true. ORDER BY is different: it changes the order of the results but does not filter rows.',
   },
   {
     id: 'q2', level: 'simple', type: 'write', title: 'Everything from a table',
@@ -46,7 +46,7 @@ export const questions = [
     hints: ['SELECT picks columns. One symbol means "all columns".', 'Pattern: SELECT * FROM table_name'],
     check: { all: [{ any: [/^select \* from employees$/, /^select id,name,department,salary,city from employees$/], tip: 'Select every column from the employees table.' }] },
     solutions: ['SELECT * FROM employees;', 'SELECT id, name, department, salary, city FROM employees;'],
-    explanation: '* is shorthand for every column. Listing all columns by name gives the same result and is safer in real projects.',
+    explanation: 'The asterisk in SELECT * is shorthand for every column in the table, while FROM employees tells SQL where to get the rows. Naming the columns explicitly returns the same data and is often safer in real projects because it avoids accidentally including new columns later.',
   },
   {
     id: 'q3', level: 'simple', type: 'write', title: 'One department',
@@ -60,7 +60,7 @@ export const questions = [
       ],
     },
     solutions: ["SELECT name FROM employees WHERE department = 'Engineering';", "SELECT name FROM employees WHERE department IN ('Engineering');"],
-    explanation: 'WHERE filters rows before they are returned. Text values go in single quotes.',
+    explanation: 'SELECT name chooses which value to show, and WHERE department = ... keeps only employees whose department matches Engineering. Engineering is text, so it is written as a quoted string; without the filter, names from every department would appear.',
   },
   {
     id: 'q4', level: 'simple', type: 'write', title: 'Sorted and filtered',
@@ -75,7 +75,7 @@ export const questions = [
       ],
     },
     solutions: ['SELECT name, salary FROM employees WHERE salary > 60000 ORDER BY salary DESC;', 'SELECT salary, name FROM employees WHERE 60000 < salary ORDER BY salary DESC;'],
-    explanation: 'Clause order matters: SELECT, FROM, WHERE, then ORDER BY. Column order in SELECT and writing the comparison either way round are both fine.',
+    explanation: 'SQL clauses follow the order SELECT, FROM, WHERE, ORDER BY: choose the output columns, read the table, filter salaries, then sort what remains. The > operator excludes a salary of exactly 60000, and DESC puts the largest salaries first. You can list the selected columns in either order.',
   },
   {
     id: 'q5', level: 'intermediate', type: 'mcq', title: 'Counting rows',
@@ -88,7 +88,7 @@ export const questions = [
     ],
     answer: 'c',
     hints: ['The name says exactly what it does.'],
-    explanation: 'COUNT(*) counts rows. COUNT(column) skips NULLs in that column.',
+    explanation: 'COUNT(*) counts every row in employees, including rows that have missing values in some columns. By contrast, COUNT(column) counts only rows where that particular column is not NULL, so the two expressions can give different totals.',
   },
   {
     id: 'q6', level: 'intermediate', type: 'write', title: 'Average per group',
@@ -103,7 +103,7 @@ export const questions = [
       ],
     },
     solutions: ['SELECT department, AVG(salary) FROM employees GROUP BY department;', 'SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department ORDER BY avg_salary DESC;'],
-    explanation: 'GROUP BY makes one row per department, and AVG runs inside each group. Aliases and extra ordering are optional.',
+    explanation: 'GROUP BY collects employees with the same department together, and AVG(salary) calculates a separate mean for each group. The result has one row per department; an alias can give the average a friendly column name, and ORDER BY can sort those summaries if desired.',
   },
   {
     id: 'q7', level: 'intermediate', type: 'write', title: 'Filtering groups',
@@ -119,7 +119,7 @@ export const questions = [
       none: [{ re: /where .*count\(/, tip: 'Aggregates like COUNT cannot go in WHERE. Use HAVING.' }],
     },
     solutions: ['SELECT department FROM employees GROUP BY department HAVING COUNT(*) > 2;', 'SELECT department, COUNT(*) AS n FROM employees GROUP BY department HAVING COUNT(*) >= 3;'],
-    explanation: 'WHERE runs before grouping, HAVING runs after. Anything based on an aggregate belongs in HAVING.',
+    explanation: 'GROUP BY first forms one group for each department, then COUNT(*) measures the number of employees in each group. HAVING keeps only groups whose count is greater than 2. WHERE is evaluated before grouping, so it is for filtering individual employees rather than aggregate counts.',
   },
   {
     id: 'q8', level: 'simple', type: 'write', title: 'Unique departments',
@@ -128,7 +128,7 @@ export const questions = [
     hints: ['The keyword DISTINCT removes duplicate values.', 'Place DISTINCT immediately after SELECT.'],
     check: { all: [{ any: [/^select distinct department from employees$/], tip: 'Select the department column with DISTINCT.' }] },
     solutions: ['SELECT DISTINCT department FROM employees;'],
-    explanation: 'DISTINCT returns only unique values from the selected column.',
+    explanation: 'DISTINCT removes duplicate results from the selected columns. Here only department is selected, so each department appears once even when many employees belong to it.',
   },
   {
     id: 'q9', level: 'simple', type: 'write', title: 'Unknown city',
@@ -137,7 +137,7 @@ export const questions = [
     hints: ['Missing values are represented by NULL.', 'Use IS NULL rather than = NULL.'],
     check: { all: [{ any: [/^select name from employees where city is null$/], tip: 'Filter with WHERE city IS NULL.' }] },
     solutions: ['SELECT name FROM employees WHERE city IS NULL;'],
-    explanation: 'NULL represents an unknown or missing value. Use IS NULL to test for it.',
+    explanation: 'NULL marks a value that is unknown or missing; it is not the same as an empty string or zero. Ordinary comparisons such as city = NULL do not match it, so SQL provides IS NULL to find rows where the city was not recorded.',
   },
   {
     id: 'q10', level: 'simple', type: 'write', title: 'Name order',
@@ -146,7 +146,7 @@ export const questions = [
     hints: ['Use ORDER BY with the name column.', 'Ascending order is the default, but you can write ASC explicitly.'],
     check: { all: [{ any: [/^select name from employees order by name( asc)?$/], tip: 'Sort the selected names with ORDER BY name.' }] },
     solutions: ['SELECT name FROM employees ORDER BY name;', 'SELECT name FROM employees ORDER BY name ASC;'],
-    explanation: 'ORDER BY sorts results ascending by default. ASC makes that direction explicit.',
+    explanation: 'ORDER BY name sorts the returned names alphabetically according to the database’s text-sorting rules. Ascending order is the default, so adding ASC makes the direction explicit but does not change the result.',
   },
   {
     id: 'q11', level: 'intermediate', type: 'write', title: 'Salary labels',
@@ -159,7 +159,7 @@ export const questions = [
       ],
     },
     solutions: ["SELECT name, CASE WHEN salary >= 80000 THEN 'High' ELSE 'Standard' END AS salary_band FROM employees;"],
-    explanation: 'CASE creates a value for each row by testing conditions in order.',
+    explanation: 'CASE evaluates its WHEN conditions from top to bottom for every employee. The first true condition supplies the label; ELSE supplies Standard when the salary is below 80000. END closes the expression, and an alias can name the resulting column.',
   },
   {
     id: 'q12', level: 'intermediate', type: 'mcq', title: 'Combining tables',
@@ -172,7 +172,7 @@ export const questions = [
     ],
     answer: 'c',
     hints: ['Think of the overlap between two sets.'],
-    explanation: 'INNER JOIN returns rows where the join condition matches in both tables.',
+    explanation: 'INNER JOIN combines rows from two tables only when the ON condition finds a matching key on both sides. Rows without a match are left out; if one key matches several rows, each matching pair appears in the result.',
   },
   {
     id: 'q13', level: 'intermediate', type: 'write', title: 'Department headcount',
@@ -185,7 +185,7 @@ export const questions = [
       ],
     },
     solutions: ['SELECT department, COUNT(*) AS headcount FROM employees GROUP BY department;'],
-    explanation: 'COUNT(*) counts the rows in each group created by GROUP BY.',
+    explanation: 'GROUP BY department creates one group for each department, and COUNT(*) counts every employee row in each group. Selecting the department alongside that count makes the result easy to read as a department-by-department headcount.',
   },
   {
     id: 'q14', level: 'advanced', type: 'write', title: 'Above-average earners',
@@ -198,7 +198,7 @@ export const questions = [
       ],
     },
     solutions: ['SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);'],
-    explanation: 'The inner query returns one average value, which the outer query uses to filter employees.',
+    explanation: 'The subquery in parentheses calculates one overall average salary for the whole table. The outer WHERE clause compares each employee’s salary with that single value and keeps only salaries strictly above it; the subquery is a value, not another list of employee names.',
   },
   {
     id: 'q15', level: 'advanced', type: 'write', title: 'Rank within departments',
@@ -211,7 +211,7 @@ export const questions = [
       ],
     },
     solutions: ['SELECT name, department, salary, RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS dept_rank FROM employees;'],
-    explanation: 'A window function calculates a rank per department while keeping each employee row in the results.',
+    explanation: 'RANK() OVER defines a window without collapsing employees into groups. PARTITION BY department starts the ranking over for each department, and ORDER BY salary DESC gives the highest salary rank 1. Employees tied on salary share a rank, and the next rank number is skipped.',
   },
   {
     id: 'q16', level: 'advanced', type: 'write', title: 'Top salary ties',
@@ -224,6 +224,6 @@ export const questions = [
       ],
     },
     solutions: ['SELECT name, salary FROM employees WHERE salary = (SELECT MAX(salary) FROM employees);'],
-    explanation: 'The subquery finds the maximum value, and the outer query returns every row with that salary.',
+    explanation: 'The subquery calculates the single largest salary in the table. The outer query returns every employee whose salary equals that value, so if multiple people share the top salary, all of them are included.',
   },
 ];
